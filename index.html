@@ -260,6 +260,21 @@ h2.sec small{font-size:14px;font-weight:300;color:var(--mut);margin-left:10px}
 #show .vcap{position:absolute;left:0;right:0;bottom:0;z-index:3;padding:40px 4vw 3vh;background:linear-gradient(transparent,rgba(5,6,8,.9));font-size:clamp(18px,2.2vw,34px);font-weight:700;pointer-events:none}
 #show .vcap small{display:block;font-size:.55em;font-weight:300;color:var(--g);letter-spacing:1px}
 
+/* 음성·음악 */
+.av{position:relative;display:flex;gap:6px;align-items:center}
+.av .pill{display:flex;align-items:center;gap:6px}
+.av .pill svg{width:15px;height:15px;flex:none}
+#avPanel{position:absolute;right:0;top:calc(100% + 10px);width:300px;background:#12161c;border:1px solid var(--line2);border-radius:16px;padding:16px 18px;display:none;z-index:50;box-shadow:0 12px 40px rgba(0,0,0,.5)}
+#avPanel.on{display:block}
+#avPanel h4{font-size:14px;margin:0 0 8px;display:flex;justify-content:space-between;align-items:center}
+#avPanel h4+*{margin-bottom:4px}
+#avPanel .sep{border-top:1px solid var(--line);margin:14px 0}
+#avPanel label{display:grid;grid-template-columns:62px 1fr 38px;align-items:center;gap:8px;font-size:13px;color:var(--sub);margin-top:8px}
+#avPanel label output{text-align:right;color:var(--mut);font-variant-numeric:tabular-nums}
+#avPanel input[type=range]{width:100%;accent-color:var(--g)}
+#avPanel .row2{display:flex;gap:6px;margin-top:10px;flex-wrap:wrap}
+#avPanel .row2 .pill{padding:6px 12px;font-size:13px}
+#avPanel .hint{font-size:12px;color:var(--mut);margin-top:10px;line-height:1.5}
 /* 진행 멘트 */
 #cue{position:fixed;left:0;right:0;bottom:0;z-index:40;background:rgba(8,10,13,.96);border-top:1px solid var(--line2);padding:14px 24px 16px;display:none;font-size:17px;line-height:1.6;max-height:32vh;overflow:auto}
 #cue.on{display:block}
@@ -267,7 +282,7 @@ h2.sec small{font-size:14px;font-weight:300;color:var(--mut);margin-left:10px}
 
 @media (max-width:860px){
   .hero{grid-template-columns:1fr} .hero .ph{min-height:220px}
-  .brand small,.clock,#cueBtn,#showBtn,.qr{display:none} .top-in{padding:8px 14px} .top-in [data-go="mine"]{margin-left:auto} .nav{padding:0 14px 8px}
+  .brand small,.clock,#cueBtn,#showBtn,.qr,#avBtn{display:none} .top-in{padding:8px 14px} .av{margin-left:auto} .av .pill{padding:8px 10px} .av .pill span{display:none} .nav{padding:0 14px 8px}
   main{padding:20px 14px 120px} .card{padding:18px 18px}
   .sl{grid-template-columns:76px 1fr 56px} .flip{height:190px}
 }
@@ -291,6 +306,21 @@ h2.sec small{font-size:14px;font-weight:300;color:var(--mut);margin-left:10px}
       <button class="pill" id="clkReset" title="시계 처음으로">↺</button></div>
     <button class="pill" id="cueBtn" title="진행 멘트 (N)">진행 멘트</button>
     <button class="pill warm" id="showBtn" title="전시 화면 (S)">전시 화면</button>
+    <div class="av" id="av">
+      <button class="pill" id="voiceBtn" title="진행 멘트를 소리로 읽기 (V)" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 9v6h4l5 4V5L8 9H4z"/><path d="M16.5 8.5a5 5 0 0 1 0 7"/></svg><span>음성</span></button>
+      <button class="pill" id="musicBtn" title="배경 음악 (M)" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 18V5l11-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="17" cy="16" r="3"/></svg><span>음악</span></button>
+      <button class="pill" id="avBtn" title="음성·음악 크기 조절" aria-expanded="false">조절 ▾</button>
+      <div id="avPanel" role="dialog" aria-label="음성·음악 조절">
+        <h4>음성 <span class="mut" id="voiceName" style="font-weight:400;font-size:12px"></span></h4>
+        <label>크기<input type="range" id="voiceVol" min="0" max="100" step="5"><output id="voiceVolO"></output></label>
+        <label>빠르기<input type="range" id="voiceRate" min="70" max="140" step="5"><output id="voiceRateO"></output></label>
+        <div class="row2"><button class="pill" id="voiceNow">지금 코너 읽기</button><button class="pill" id="voiceStop">읽기 멈춤</button></div>
+        <div class="sep"></div>
+        <h4>음악</h4>
+        <label>크기<input type="range" id="musicVol" min="0" max="100" step="5"><output id="musicVolO"></output></label>
+        <p class="hint">음성을 켜면 코너를 옮길 때마다 진행 멘트를 읽습니다. 학생 영상이 나오는 동안에는 영상 속 원래 소리가 나오고, 나레이션과 배경 음악은 멈춥니다. 음악은 이 화면이 직접 만들어 내는 잔잔한 소리입니다.</p>
+      </div>
+    </div>
     <button class="pill" data-go="mine">내 카드</button>
   </div>
   <nav class="nav" id="nav" aria-label="코너 이동"></nav>
@@ -330,7 +360,7 @@ h2.sec small{font-size:14px;font-weight:300;color:var(--mut);margin-left:10px}
   <h2 class="ttl">2026 GBL에서 학생들이 연 <b class="hl">부스 55개</b>를 둘러봅니다</h2>
   <p class="lead">학생이 직접 만든 부스 현수막과 1분 안팎의 소개 영상입니다. 부스를 눌러 영상을 보고, <b>마음에 드는 부스 하나</b>를 골라 두세요. 코너 ③에서 심사합니다.</p>
   <div class="chips" id="areaChips"></div>
-  <div class="row" style="margin-top:14px"><button class="btn ghost" id="rndBtn">아무 부스나 보기</button><button class="btn ghost" id="reelBtn">영상 이어 틀기</button><span class="mut" id="seenCnt" style="font-size:15px"></span></div>
+  <div class="row" style="margin-top:14px"><button class="btn ghost" id="rndBtn">아무 부스나 보기</button><button class="btn ghost" id="reelBtn">영상 이어 틀기</button><a class="btn ghost" href="booths.html" style="text-decoration:none">부스별 활동 정리 보기 ↗</a><span class="mut" id="seenCnt" style="font-size:15px"></span></div>
   <div class="wall" id="wallGrid"></div>
   <p class="note">현수막·영상 수합 자료 기준 55개 조(영상 54편) · 본행사 운영 부스는 50개(결과보고서) · 현수막은 학생 이름이 읽히지 않도록 작은 크기로만 보여 드립니다 · 영역 이름은 조 번호와 2026 GBL 계획서의 영역 구분에 따라 붙였습니다</p>
   <div class="next"><span class="mut">고른 부스가 있으면 다음으로 넘어갑니다.</span><button class="btn" data-go="play">② 한 판 해 보기 →</button></div>
@@ -669,6 +699,7 @@ function go(id,keep){if(!PAGES.some(p=>p.id===id)&&!SUB[id])id='home';
   cur=id;$$('section.pg').forEach(s=>s.classList.toggle('on',s.id===id));
   $$('#nav button').forEach(b=>{if(b.dataset.go===par)b.setAttribute('aria-current','true');else b.removeAttribute('aria-current');b.classList.toggle('done',S.done.includes(b.dataset.go));});
   $('#cue').innerHTML='<b>진행 멘트 · '+esc(PAGES.find(p=>p.id===par).n)+'</b><br>'+esc(PAGES.find(p=>p.id===par).cue);
+  avCorner(par,was);
   if(id==='mine')renderMine();if(id==='judge')fillJudge();if(id==='home'||id==='play')drawLabs();
   if(!keep){try{if(location.hash!=='#'+id)history.pushState(null,'','#'+id);}catch(e){} scrollTo(0,0);}
   const c=nav.querySelector('[aria-current]');if(c)c.scrollIntoView({block:'nearest',inline:'center'});}
@@ -701,7 +732,7 @@ function openBooth(code){const b=BOOTHS.find(x=>x.c===code);if(!b)return;vCur=co
   else w.innerHTML='<img src="banner/'+b.c+'.jpg" alt="" style="width:min(720px,100%);margin:0 auto;border-radius:12px"><p class="note" style="text-align:center">이 조는 소개 영상이 없습니다.</p>';
   if(!S.seen.includes(code)){S.seen.push(code);save();drawWall();}
   $('#vModal').classList.add('on');}
-function closeModals(){$$('.modal').forEach(m=>m.classList.remove('on'));$('#vWrap').innerHTML='';}
+function closeModals(){$$('.modal').forEach(m=>m.classList.remove('on'));$('#vWrap').innerHTML='';vidGone();}
 function step(d){const list=BOOTHS.filter(b=>area==='전체'||b.a===area);let i=list.findIndex(b=>b.c===vCur);i=(i+d+list.length)%list.length;openBooth(list[i].c);}
 $('#vPrev').onclick=()=>step(-1);$('#vNext').onclick=()=>step(1);
 $('#vJudge').onclick=()=>{const c=vCur;closeModals();go('judge');$('#jBooth').value=c;};
@@ -907,9 +938,9 @@ const SHOW=[
 let showT=null,showI=-1,reel=false,reelList=[];
 function showOpen(asReel){reel=!!asReel;$('#show').classList.add('on');document.documentElement.requestFullscreen&&document.documentElement.requestFullscreen().catch(()=>{});$('#showMode').textContent=reel?'사진·숫자 보기':'영상 이어 틀기';showI=-1;
   reelList=BOOTHS.filter(b=>b.v).sort(()=>Math.random()-.5);showNext();}
-function showClose(){clearTimeout(showT);$('#show').classList.remove('on');$('#showStage').innerHTML='';if(document.fullscreenElement)document.exitFullscreen();}
+function showClose(){clearTimeout(showT);$('#show').classList.remove('on');$('#showStage').innerHTML='';vidGone();if(document.fullscreenElement)document.exitFullscreen();}
 function showNext(){clearTimeout(showT);const st=$('#showStage');
-  if(reel){showI=(showI+1)%reelList.length;const b=reelList[showI];st.innerHTML='';const v=el('video');v.src=b.v;v.autoplay=true;v.muted=true;v.playsInline=true;v.onended=showNext;v.onerror=showNext;st.appendChild(v);
+  if(reel){showI=(showI+1)%reelList.length;const b=reelList[showI];st.innerHTML='';const v=el('video');v.src=b.v;v.autoplay=true;v.playsInline=true;v.addEventListener('canplay',()=>{const pr=v.play();if(pr)pr.catch(()=>{v.muted=true;v.play();});},{once:true});v.onended=showNext;v.onerror=showNext;st.appendChild(v);
     st.appendChild(el('div','vcap','<small>'+esc(b.c)+' · '+esc(b.a)+' · 2026 GBL 학생 부스 소개 영상</small>'+esc(b.n)));$('#showInfo').textContent=(showI+1)+' / '+reelList.length+' · 소리 없이 재생';showT=setTimeout(showNext,75000);return;}
   showI=(showI+1)%SHOW.length;const s=SHOW[showI];const d=el('div','sl2');
   if(s.img)d.innerHTML='<img src="img/'+s.img+'.jpg" alt=""><div class="cap"><h2>'+esc(s.h)+'</h2><p>'+esc(s.p)+'</p></div>';
@@ -926,8 +957,79 @@ addEventListener('keydown',e=>{if(e.target.matches('input,textarea,select'))retu
   if(e.key==='Escape'){if($('#show').classList.contains('on'))showClose();else closeModals();}
   else if(e.key==='s'||e.key==='S'){$('#show').classList.contains('on')?showClose():showOpen(false);}
   else if(e.key==='n'||e.key==='N')$('#cueBtn').click();
+  else if(e.key==='v'||e.key==='V')$('#voiceBtn').click();
+  else if(e.key==='m'||e.key==='M')$('#musicBtn').click();
   else if($('#show').classList.contains('on')&&(e.key==='ArrowRight'||e.key===' ')){e.preventDefault();showNext();}});
 document.addEventListener('fullscreenchange',()=>{if(!document.fullscreenElement&&$('#show').classList.contains('on'))showClose();});
+
+/* ---------- 음성·음악 ---------- */
+const AVK='gbl-table-av';
+const AV=Object.assign({voice:false,music:false,vVol:90,vRate:100,mVol:40},(()=>{try{return JSON.parse(localStorage.getItem(AVK)||'{}')}catch(e){return {}}})());
+AV.voice=false;AV.music=false; /* 소리는 매번 사람이 눌러서 켭니다 */
+function avSave(){try{localStorage.setItem(AVK,JSON.stringify({vVol:AV.vVol,vRate:AV.vRate,mVol:AV.mVol}));}catch(e){}}
+const SS=window.speechSynthesis||null;let koVoice=null,speaking=false;
+function pickVoice(){if(!SS)return;const vs=SS.getVoices().filter(v=>/^ko/i.test(v.lang));
+  const pref=[/SunHi/i,/SeoHyeon/i,/Ji ?Min/i,/Yu ?Jin/i,/Google/i,/Yuna/i,/Heami/i];
+  koVoice=null;for(const r of pref){koVoice=vs.find(v=>r.test(v.name));if(koVoice)break;} if(!koVoice)koVoice=vs[0]||null;
+  }
+$('#voiceName').textContent='녹음한 여성 진행 음성';
+if(SS){pickVoice();SS.onvoiceschanged=pickVoice;}
+function speak(text){if(!SS)return;SS.cancel();
+  const parts=text.replace(/\s+/g,' ').match(/[^.?!。]+[.?!。]?/g)||[text];
+  parts.forEach((t,i)=>{t=t.trim();if(!t)return;const u=new SpeechSynthesisUtterance(t);u.lang='ko-KR';if(koVoice)u.voice=koVoice;
+    u.volume=AV.vVol/100;u.rate=AV.vRate/100;
+    u.onstart=()=>{speaking=true;duck();};u.onend=u.onerror=()=>setTimeout(()=>{speaking=SS.speaking||SS.pending;duck();},60);
+    SS.speak(u);});}
+/* 성우 녹음(audio/cue_코너.m4a)이 있으면 그 파일을 틀고, 없으면 브라우저 음성으로 읽습니다 */
+let cueAud=null;
+function stopVoice(){if(SS)SS.cancel();if(cueAud){cueAud.pause();cueAud=null;}speaking=false;duck();}
+function cueText(id){const pg=PAGES.find(p=>p.id===id);return pg?pg.cue.replace(/\(([^)]*)\)/g,''):'';}
+function sayCue(id){stopVoice();const a=new Audio('audio/cue_'+id+'.m4a');cueAud=a;
+  a.volume=AV.vVol/100;a.playbackRate=AV.vRate/100;a.preservesPitch=true;
+  a.onplaying=()=>{if(cueAud===a){speaking=true;duck();}};
+  a.onended=()=>{if(cueAud===a){cueAud=null;speaking=false;duck();}};
+  a.onerror=()=>{if(cueAud===a){cueAud=null;speak(cueText(id));}};
+  const pr=a.play();if(pr)pr.catch(()=>{if(cueAud===a&&a.error){cueAud=null;speak(cueText(id));}});}
+function avCorner(par,was){[...loud].forEach(v=>{if(!document.body.contains(v))loud.delete(v);});if(AV.voice&&par!==was&&!loud.size)sayCue(par);}
+/* 배경 음악: 파일 없이 브라우저가 만드는 잔잔한 소리(저작권 걱정 없음) */
+let AC=null,master=null,musicT=null,barN=0;const loud=new Set();
+const CH=[[48,55,59,64],[45,52,55,60],[41,48,52,57],[43,50,55,59]],PENT=[60,62,64,67,69,72,74,76];
+const hz=m=>440*Math.pow(2,(m-69)/12);
+function audioInit(){if(AC)return;AC=new (window.AudioContext||window.webkitAudioContext)();
+  master=AC.createGain();master.gain.value=0;
+  const lp=AC.createBiquadFilter();lp.type='lowpass';lp.frequency.value=2200;
+  const dl=AC.createDelay(1);dl.delayTime.value=.42;const fb=AC.createGain();fb.gain.value=.35;const wet=AC.createGain();wet.gain.value=.3;
+  master.connect(lp);lp.connect(AC.destination);lp.connect(dl);dl.connect(fb);fb.connect(dl);dl.connect(wet);wet.connect(AC.destination);}
+function tone(f,t,dur,peak,type){const o=AC.createOscillator(),g=AC.createGain();o.type=type;o.frequency.value=f;
+  g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(peak,t+Math.min(1.2,dur*.35));g.gain.exponentialRampToValueAtTime(.0001,t+dur);
+  o.connect(g);g.connect(master);o.start(t);o.stop(t+dur+.1);}
+function bar(){const t=AC.currentTime+.05,c=CH[barN%4];
+  c.forEach(m=>{tone(hz(m),t,7.6,.05,'sine');tone(hz(m)*1.003,t,7.6,.025,'triangle');});
+  tone(hz(c[0]-12),t,7.6,.06,'sine');
+  for(let k=0;k<6;k++){if(Math.random()<.55){const m=PENT[Math.floor(Math.random()*PENT.length)];tone(hz(m),t+k*1.2+Math.random()*.2,2.4,.035,'sine');}}
+  barN++;}
+function musicLevel(){return AV.music&&!loud.size?(AV.mVol/100)*(speaking?.3:1)*.9:0;}
+function duck(){if(!AC||!master)return;const g=master.gain,t=AC.currentTime;g.cancelScheduledValues(t);g.setValueAtTime(g.value,t);g.linearRampToValueAtTime(musicLevel(),t+.6);}
+function musicOn(){audioInit();if(AC.state==='suspended')AC.resume();if(!musicT){bar();musicT=setInterval(bar,7200);}duck();}
+function musicOff(){duck();if(musicT){const T=musicT;musicT=null;setTimeout(()=>clearInterval(T),700);}}
+function vidGone(){[...loud].forEach(v=>{if(!v.isConnected)loud.delete(v);});duck();}
+function vidState(v){if(!v.paused&&!v.ended&&!v.muted&&v.volume>0){if(!loud.size&&SS&&(SS.speaking||SS.pending))stopVoice();loud.add(v);}else loud.delete(v);duck();}
+/* 영상은 원래 소리(목소리·음악)로 나옵니다. 그동안 나레이션은 멈추고 배경 음악은 꺼집니다 */
+['play','playing','pause','ended','volumechange','emptied'].forEach(ev=>document.addEventListener(ev,e=>{if(e.target.tagName==='VIDEO')vidState(e.target);},true));
+function avDraw(){[['voiceBtn',AV.voice],['musicBtn',AV.music]].forEach(([id,on])=>{$('#'+id).classList.toggle('on',on);$('#'+id).setAttribute('aria-pressed',on);});
+  $('#voiceVol').value=AV.vVol;$('#voiceVolO').textContent=AV.vVol;$('#voiceRate').value=AV.vRate;$('#voiceRateO').textContent=(AV.vRate/100).toFixed(2).replace(/0$/,'')+'×';
+  $('#musicVol').value=AV.mVol;$('#musicVolO').textContent=AV.mVol;}
+$('#voiceBtn').onclick=()=>{AV.voice=!AV.voice;avDraw();if(AV.voice)sayCue(SUB[cur]||cur);else stopVoice();};
+$('#musicBtn').onclick=()=>{AV.music=!AV.music;avDraw();AV.music?musicOn():musicOff();};
+$('#avBtn').onclick=e=>{e.stopPropagation();const on=$('#avPanel').classList.toggle('on');$('#avBtn').setAttribute('aria-expanded',on);$('#avBtn').classList.toggle('on',on);};
+$('#avPanel').addEventListener('click',e=>e.stopPropagation());
+document.addEventListener('click',()=>{if($('#avPanel').classList.contains('on')){$('#avPanel').classList.remove('on');$('#avBtn').classList.remove('on');$('#avBtn').setAttribute('aria-expanded','false');}});
+$('#voiceVol').oninput=e=>{AV.vVol=+e.target.value;avDraw();avSave();if(cueAud)cueAud.volume=AV.vVol/100;};
+$('#voiceRate').oninput=e=>{AV.vRate=+e.target.value;avDraw();avSave();if(cueAud)cueAud.playbackRate=AV.vRate/100;};
+$('#musicVol').oninput=e=>{AV.mVol=+e.target.value;avDraw();avSave();duck();};
+$('#voiceNow').onclick=()=>sayCue(SUB[cur]||cur);
+$('#voiceStop').onclick=stopVoice;
+avDraw();
 
 addEventListener('popstate',()=>{go((location.hash||"#home").slice(1),true);scrollTo(0,0);});
 go((location.hash||"#home").slice(1),true);setTimeout(()=>scrollTo(0,0),0);
