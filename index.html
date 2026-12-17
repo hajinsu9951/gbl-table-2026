@@ -36,6 +36,8 @@ img{max-width:100%;display:block}
 .pill:hover{border-color:var(--g);background:rgba(53,211,154,.1)}
 .pill.on{background:var(--g);color:#06110c;border-color:var(--g)}
 .pill.warm{border-color:var(--o);color:var(--o)}
+.pill.prog{border-color:var(--g);color:var(--g);font-weight:700;text-decoration:none}
+.pill.prog:hover{background:var(--g);color:#06110c}
 .nav{max-width:1480px;margin:0 auto;padding:0 22px 10px;display:flex;gap:8px;overflow-x:auto;scrollbar-width:none}
 .nav::-webkit-scrollbar{display:none}
 .nav button{flex:0 0 auto;padding:9px 16px;border-radius:12px;border:1px solid var(--line);font-size:15px;font-weight:500;color:var(--mut);transition:.2s}
@@ -321,6 +323,7 @@ h2.sec small{font-size:14px;font-weight:300;color:var(--mut);margin-left:10px}
         <p class="hint">음성을 켜면 코너를 옮길 때마다 진행 멘트를 읽습니다. 학생 영상이 나오는 동안에는 영상 속 원래 소리가 나오고, 나레이션과 배경 음악은 멈춥니다. 음악은 이 화면이 직접 만들어 내는 잔잔한 소리입니다.</p>
       </div>
     </div>
+    <a class="pill prog" href="program.html" title="대전대신고 창업교육 우수 프로그램 (사례 발표)">우수 프로그램 발표</a>
     <button class="pill" data-go="mine">내 카드</button>
   </div>
   <nav class="nav" id="nav" aria-label="코너 이동"></nav>
