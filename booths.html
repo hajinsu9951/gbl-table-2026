@@ -80,7 +80,7 @@ dd ol{margin:0;padding-left:1.2em}
 <main>
   <p class="kick">2026 GBL · 학생 부스</p>
   <h1 class="ttl">학생 부스 <b id="total">55</b>개, <b>무엇을 배우고 어떻게 하나</b></h1>
-  <p class="lead">학생들이 낸 학습계획서와 활동 자료를 부스마다 몇 줄로 줄였습니다. 카드를 펼치면 진행 방법과 점수 방식이 나옵니다. 선생님 수업에 옮겨 쓸 만한 부스를 찾을 때 쓰십시오.<br>카드의 <b>계획서</b>·<b>PPT</b> 단추를 누르면 학생이 낸 원본(구글 드라이브)이 새 창으로 열립니다. 점선 단추는 권한이 있는 학교 구글 계정으로 로그인해야 열립니다.</p>
+  <p class="lead">학생들이 낸 학습계획서와 활동 자료를 부스마다 몇 줄로 줄였습니다. 카드를 펼치면 진행 방법과 점수 방식이 나옵니다. 선생님 수업에 옮겨 쓸 만한 부스를 찾을 때 쓰십시오.<br>카드의 <b>계획서</b>·<b>PPT</b> 단추를 누르면 학생이 낸 원본(구글 드라이브)이 새 창으로 열립니다. <span id="acc"></span></p>
   <div class="bar" id="bar">
     <input id="q" type="search" placeholder="개념이나 낱말로 찾기 (예: 확률, 행렬, 센서)" aria-label="부스 찾기">
   </div>
@@ -92,6 +92,8 @@ dd ol{margin:0;padding-left:1.2em}
 <script src="booth_links.js"></script>
 <script>
 const B=window.BOOTHS||[],I=window.BOOTH_INFO||{},K=window.BOOTH_LINKS||{};
+const OPEN_UNTIL=new Date('2026-12-22T22:00:00+09:00'),PUB=Date.now()<OPEN_UNTIL;
+document.getElementById('acc').textContent=PUB?'원본은 12월 22일 밤 10시까지 링크만 있으면 누구나 열 수 있고, 그 뒤에는 학교(dshs.kr) 구글 계정으로 로그인해야 열립니다.':'원본은 학교(dshs.kr) 구글 계정으로 로그인해야 열립니다.';
 const esc=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const AREAS=['전체',...[...new Set(B.map(b=>b.a))]];
 let area='전체';
@@ -105,7 +107,7 @@ function card(b){const i=I[b.c]||{};const learn=i.learn||[],how=i.how||[];
    +'<div><span class="code a-'+esc(b.a)+'">'+esc(b.c)+' · '+esc(b.a)+'</span><h3>'+esc(b.n)+'</h3></div></div>'
    +(i.one?'<p class="one">'+esc(i.one)+'</p>':'')
    +(learn.length?'<div class="tags">'+learn.map(t=>'<span>'+esc(t)+'</span>').join('')+'</div>':'')
-   +((K[b.c]||[]).length?'<div class="links">'+K[b.c].map(l=>'<a href="'+esc(l.u)+'" target="_blank" rel="noopener"'+(l.a==='open'?' title="누구나 열 수 있습니다"':' class="lk" title="권한이 있는 학교 구글 계정으로 로그인해야 열립니다"')+'>'+esc(l.k)+'</a>').join('')+'</div>':'')
+   +((K[b.c]||[]).length?'<div class="links">'+K[b.c].map(l=>'<a href="'+esc(l.u)+'" target="_blank" rel="noopener"'+(PUB?' title="누구나 열 수 있습니다"':' class="lk" title="학교 구글 계정으로 로그인해야 열립니다"')+'>'+esc(l.k)+'</a>').join('')+'</div>':'')
    +(has?'<details><summary>진행 방법 보기</summary><dl>'
      +(how.length?'<dt>진행</dt><dd><ol>'+how.map(t=>'<li>'+esc(t)+'</li>').join('')+'</ol></dd>':'')
      +(i.score?'<dt>점수</dt><dd>'+esc(i.score)+'</dd>':'')
